@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the TanStack Start file-based router and shared member navigation in the root layout; each main section owns a route for direct navigation.
+- Keep all demonstration content and access flags in src/data/mockData.ts, without real authentication or service connections, to simplify future integration.
