@@ -5,11 +5,12 @@ import {
   createRootRouteWithContext,
   redirect,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { MemberLayout } from "@/components/member-layout";
 import { Toaster } from "@/components/ui/sonner";
@@ -135,21 +136,54 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const [authState, setAuthState] = useState({
+    pathname,
+    checked: pathname === "/login",
+  });
 
   useEffect(() => {
+    let active = true;
+
+    if (pathname === "/login") {
+      setAuthState({ pathname, checked: true });
+    } else {
+      setAuthState({ pathname, checked: false });
+      void supabase.auth.getSession().then(({ data }) => {
+        if (!active) return;
+        if (!data.session) {
+          void router.navigate({ to: "/login", replace: true });
+          return;
+        }
+        setAuthState({ pathname, checked: true });
+      });
+    }
+
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event === "SIGNED_OUT") {
-        void router.navigate({ to: "/login" });
+        setAuthState({ pathname, checked: false });
+        void router.navigate({ to: "/login", replace: true });
+      }
+      if (event === "SIGNED_IN") {
+        setAuthState({ pathname, checked: true });
       }
     });
 
-    return () => data.subscription.unsubscribe();
-  }, [router]);
+    return () => {
+      active = false;
+      data.subscription.unsubscribe();
+    };
+  }, [pathname, router]);
+
+  const authChecked = authState.pathname === pathname && authState.checked;
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Shared member navigation wraps every content route. */}
-      <MemberLayout><Outlet /></MemberLayout>
+      {authChecked ? (
+        <MemberLayout><Outlet /></MemberLayout>
+      ) : (
+        <div className="auth-loading" aria-live="polite">Verificando sua sessão...</div>
+      )}
       <Toaster position="bottom-right" />
     </QueryClientProvider>
   );
