@@ -195,6 +195,13 @@ footer{background:#fdf8f5;color:#75676a}
 .footer-bottom span:last-child{display:flex;align-items:center;gap:6px}
 .footer-bottom svg{color:#8f4b5c}
 
+@media(min-width:768px){
+.floating-note{left:-18px;bottom:42px;transform:rotate(-4deg);transform-origin:center}
+.visual-caption{position:relative;left:auto;right:auto;bottom:auto;width:max-content;max-width:100%;margin:18px auto 0;clear:both}
+.faq-panel [data-radix-accordion-item],.faq-panel [data-radix-accordion-item] button,.faq-panel [role="region"]{position:relative;z-index:1}
+.faq-panel [data-radix-accordion-item] button{pointer-events:auto}
+}
+
 @media(max-width:900px){
 .hero-grid,.inside-grid{grid-template-columns:1fr;gap:45px}
 .hero-copy{text-align:center}

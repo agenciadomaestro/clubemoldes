@@ -421,7 +421,7 @@ function Index() {
             </div>
             <div className="showcase-foot">
               <p>
-                Esses são só o começo. Toda semana, novas possibilidades para suas
+                Tudo isso e muito mais. Toda semana, novas possibilidades para suas
                 mãos.
               </p>
               <Subscribe>Quero acesso aos moldes</Subscribe>
