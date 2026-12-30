@@ -11,12 +11,17 @@ import {
   Bell,
   ArrowUpRight,
   UserRound,
+  ClipboardList,
+  GraduationCap,
+  UserCog,
+  Shield,
 } from 'lucide-react';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { brand } from '@/data/mockData';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
+import { adminSupabase, hasAdminClaim } from '@/integrations/supabase/admin-database';
 import { toast } from 'sonner';
 
 const navigation = [
@@ -24,6 +29,13 @@ const navigation = [
   { to: '/cursos' as const, label: 'Cursos', short: 'Cursos', icon: BookOpen },
   { to: '/comunidade' as const, label: 'Comunidade', short: 'Comunidade', icon: Users },
   { to: '/duvidas' as const, label: 'Portal de Dúvidas', short: 'Dúvidas', icon: CircleHelp },
+];
+
+const adminNavigation = [
+  { to: '/admin/moldes' as const, label: 'Cadastrar Moldes', icon: Scissors },
+  { to: '/admin/cursos' as const, label: 'Cadastrar Cursos', icon: GraduationCap },
+  { to: '/admin/usuarios' as const, label: 'Administrar Usuários', icon: UserCog },
+  { to: '/admin/comunidade' as const, label: 'Administrar Comunidade', icon: ClipboardList },
 ];
 
 const MemberUserContext = createContext<User | null>(null);
@@ -70,6 +82,7 @@ export function MemberLayout({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (state) => state.location.pathname });
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
+  const [profileAdminId, setProfileAdminId] = useState<string | null>(null);
   const [profile, setProfile] = useState(false);
   const [notifications, setNotifications] = useState(false);
   const [passwordDialog, setPasswordDialog] = useState(false);
@@ -78,6 +91,7 @@ export function MemberLayout({ children }: { children: ReactNode }) {
   const [changingPassword, setChangingPassword] = useState(false);
   const memberName = getMemberName(user);
   const initials = getMemberInitials(memberName);
+  const isAdmin = hasAdminClaim(user) || profileAdminId === user?.id;
 
   useEffect(() => {
     let active = true;
@@ -107,6 +121,40 @@ export function MemberLayout({ children }: { children: ReactNode }) {
       data.subscription.unsubscribe();
     };
   }, []);
+
+  useEffect(() => {
+    if (!user || hasAdminClaim(user)) {
+      setProfileAdminId(null);
+      return;
+    }
+
+    let active = true;
+    void (async () => {
+      try {
+        const { data, error } = await adminSupabase
+          .from('profiles')
+          .select('role')
+          .eq('id', user.id)
+          .maybeSingle();
+        if (!active) return;
+        if (error) {
+          toast.error('Não foi possível verificar seu perfil de administrador.', {
+            description: error.message,
+          });
+          return;
+        }
+        setProfileAdminId(data?.role === 'admin' ? user.id : null);
+      } catch (error) {
+        if (active) {
+          toast.error('Não foi possível verificar seu perfil de administrador.', {
+            description: getErrorMessage(error),
+          });
+        }
+      }
+    })();
+
+    return () => { active = false; };
+  }, [user]);
 
   async function signOut() {
     const { error } = await supabase.auth.signOut();
@@ -153,16 +201,30 @@ export function MemberLayout({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
+          {isAdmin && (
+            <>
+              <div className="nav-caption admin-nav-caption"><Shield size={14} /> ADMINISTRAÇÃO</div>
+              <nav aria-label="Menu de administração">
+                {adminNavigation.map(({ to, label, icon: Icon }) => (
+                  <Link key={to} to={to} className={`nav-link ${path === to ? 'active' : ''}`}>
+                    <Icon size={20} />
+                    <span>{label}</span>
+                    {path === to && <span className="active-dot" />}
+                  </Link>
+                ))}
+              </nav>
+            </>
+          )}
           <div className="sidebar-bottom">
-            <div className="club-note">
+            {!isAdmin && <div className="club-note">
               <span className="note-heart"><Heart size={19} /></span>
               <h3>Feito para criar com amor.</h3>
               <p>Cada ponto, uma nova<br />possibilidade.</p>
               <Link to="/comunidade">Conheça a comunidade <ArrowUpRight size={14} /></Link>
-            </div>
+            </div>}
             <button className="member-profile" onClick={() => setProfile(true)}>
               <span className="avatar">{initials}</span>
-              <span><strong>{memberName}</strong><small>Membro do clube</small></span>
+              <span><strong>{memberName}</strong><small>{isAdmin ? 'Administrador' : 'Membro do clube'}</small></span>
               <ChevronDown size={15} />
             </button>
             <button className="logout" onClick={signOut}><LogOut size={16} /> Sair da conta</button>
@@ -201,7 +263,7 @@ export function MemberLayout({ children }: { children: ReactNode }) {
               <UserRound />
               <strong>{memberName}</strong>
               {user?.email && <p>{user.email}</p>}
-              <span className="soft-tag">Membro do Clube de Moldes</span>
+              <span className="soft-tag">{isAdmin ? 'Administrador' : 'Membro do Clube de Moldes'}</span>
             </div>
             <button className="primary-button" onClick={() => { setProfile(false); setPasswordDialog(true); }}>
               Alterar senha

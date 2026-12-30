@@ -1,9 +1,12 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
 import { ArrowRight, Sparkles, Scissors, ArrowLeft, Heart } from 'lucide-react';
-import { brand, categories, patterns } from '@/data/mockData';
+import { brand, type Pattern } from '@/data/mockData';
 import { filterPatterns } from '@/data/demoLogic';
 import { PatternCard } from '@/components/pattern-card';
 import { getMemberName, useMemberUser, SearchField } from '@/components/member-layout';
+import { adminSupabase } from '@/integrations/supabase/admin-database';
+import { toast } from 'sonner';
 
 export const Route = createFileRoute('/')({
   validateSearch: (search: Record<string, unknown>): {
@@ -42,7 +45,73 @@ function Moldes() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const user = useMemberUser();
-  const category = categories.find((item) => item.id === search.category);
+  const [patterns, setPatterns] = useState<Pattern[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    async function loadPatterns() {
+      const [{ data: moldes, error: moldesError }, { data: categoryRows, error: categoryError }] =
+        await Promise.all([
+          adminSupabase
+            .from('patterns')
+            .select('id,title,category_id,cover_url,pdf_url,created_on')
+            .order('created_on', { ascending: false }),
+          adminSupabase.from('pattern_categories').select('id,name').order('name'),
+        ]);
+
+      if (!active) return;
+      if (moldesError) {
+        toast.error('Não foi possível carregar os moldes.', { description: moldesError.message });
+        setLoadError(true);
+        setLoading(false);
+        return;
+      }
+      if (categoryError) {
+        toast.error('Não foi possível carregar as categorias.', { description: categoryError.message });
+        setLoadError(true);
+        setLoading(false);
+        return;
+      }
+      if (!moldes || !categoryRows) {
+        toast.error('O Supabase retornou um catálogo vazio inesperado.');
+        setLoadError(true);
+        setLoading(false);
+        return;
+      }
+
+      const categoryNames = new Map(categoryRows.map((item) => [item.id, item.name]));
+      setPatterns(moldes.map((item) => ({
+        id: item.id,
+        title: item.title,
+        category: categoryNames.get(item.category_id) ?? 'Sem categoria',
+        image: item.cover_url ?? '',
+        month: item.created_on.slice(0, 7),
+        isUnlocked: true,
+        level: 'Todos os níveis',
+        ...(item.pdf_url ? { pdfUrl: item.pdf_url } : {}),
+      })));
+      setLoading(false);
+    }
+
+    void loadPatterns().catch((error: unknown) => {
+      if (!active) return;
+      toast.error('Não foi possível carregar os moldes.', {
+        description: error instanceof Error ? error.message : 'Tente novamente mais tarde.',
+      });
+      setLoadError(true);
+      setLoading(false);
+    });
+
+    return () => { active = false; };
+  }, []);
+
+  const categories = [...new Map(patterns.map((pattern) => [
+    pattern.category,
+    { name: pattern.category, image: pattern.image },
+  ])).values()];
+  const category = categories.find((item) => item.name === search.category);
   const visible = filterPatterns(patterns, {
     category: search.category ?? '',
     period: search.period ?? 'current',
@@ -141,7 +210,9 @@ function Moldes() {
         <div className="pattern-grid">
           {visible.map((pattern) => <PatternCard key={pattern.id} pattern={pattern} />)}
         </div>
-        {visible.length === 0 && (
+        {loading && <p className="admin-feedback">Carregando moldes...</p>}
+        {loadError && <p className="admin-feedback" role="alert">Não foi possível carregar o catálogo. Atualize a página para tentar novamente.</p>}
+        {!loadError && visible.length === 0 && !loading && (
           <div className="empty-results">
             <Scissors />
             <h3>Nenhum molde encontrado</h3>
@@ -149,7 +220,7 @@ function Moldes() {
           </div>
         )}
       </section>
-      {!category && (
+      {!category && categories.length > 0 && (
         <section className="categories-section">
           <div className="section-heading">
             <div>
@@ -159,8 +230,8 @@ function Moldes() {
           </div>
           <div className="category-grid">
             {categories.map((item) => (
-              <Link to="/" search={{ category: item.id }} key={item.id} className="category-card">
-                <img src={item.image} alt={`Projetos de ${item.name}`} loading="lazy" />
+              <Link to="/" search={{ category: item.name }} key={item.name} className="category-card">
+                {item.image && <img src={item.image} alt={`Projetos de ${item.name}`} loading="lazy" />}
                 <div>
                   <h3>{item.name}</h3>
                   <span>Explorar coleção <ArrowRight size={13} /></span>

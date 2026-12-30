@@ -15,6 +15,10 @@ import { Route as ConhecaRouteImport } from './routes/conheca'
 import { Route as CursosRouteImport } from './routes/cursos'
 import { Route as DuvidasRouteImport } from './routes/duvidas'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
+import { Route as AdminCursosRouteImport } from './routes/admin.cursos'
+import { Route as AdminMoldesRouteImport } from './routes/admin.moldes'
+import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +50,26 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminComunidadeRoute = AdminComunidadeRouteImport.update({
+  id: '/admin/comunidade',
+  path: '/admin/comunidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminCursosRoute = AdminCursosRouteImport.update({
+  id: '/admin/cursos',
+  path: '/admin/cursos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMoldesRoute = AdminMoldesRouteImport.update({
+  id: '/admin/moldes',
+  path: '/admin/moldes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminUsuariosRoute = AdminUsuariosRouteImport.update({
+  id: '/admin/usuarios',
+  path: '/admin/usuarios',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +78,10 @@ export interface FileRoutesByFullPath {
   '/cursos': typeof CursosRoute
   '/duvidas': typeof DuvidasRoute
   '/login': typeof LoginRoute
+  '/admin/comunidade': typeof AdminComunidadeRoute
+  '/admin/cursos': typeof AdminCursosRoute
+  '/admin/moldes': typeof AdminMoldesRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +90,10 @@ export interface FileRoutesByTo {
   '/cursos': typeof CursosRoute
   '/duvidas': typeof DuvidasRoute
   '/login': typeof LoginRoute
+  '/admin/comunidade': typeof AdminComunidadeRoute
+  '/admin/cursos': typeof AdminCursosRoute
+  '/admin/moldes': typeof AdminMoldesRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,13 +103,36 @@ export interface FileRoutesById {
   '/cursos': typeof CursosRoute
   '/duvidas': typeof DuvidasRoute
   '/login': typeof LoginRoute
+  '/admin/comunidade': typeof AdminComunidadeRoute
+  '/admin/cursos': typeof AdminCursosRoute
+  '/admin/moldes': typeof AdminMoldesRoute
+  '/admin/usuarios': typeof AdminUsuariosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/comunidade' | '/conheca' | '/cursos' | '/duvidas' | '/login'
+    | '/'
+    | '/comunidade'
+    | '/conheca'
+    | '/cursos'
+    | '/duvidas'
+    | '/login'
+    | '/admin/comunidade'
+    | '/admin/cursos'
+    | '/admin/moldes'
+    | '/admin/usuarios'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/comunidade' | '/conheca' | '/cursos' | '/duvidas' | '/login'
+  to:
+    | '/'
+    | '/comunidade'
+    | '/conheca'
+    | '/cursos'
+    | '/duvidas'
+    | '/login'
+    | '/admin/comunidade'
+    | '/admin/cursos'
+    | '/admin/moldes'
+    | '/admin/usuarios'
   id:
     | '__root__'
     | '/'
@@ -86,6 +141,10 @@ export interface FileRouteTypes {
     | '/cursos'
     | '/duvidas'
     | '/login'
+    | '/admin/comunidade'
+    | '/admin/cursos'
+    | '/admin/moldes'
+    | '/admin/usuarios'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -95,6 +154,10 @@ export interface RootRouteChildren {
   CursosRoute: typeof CursosRoute
   DuvidasRoute: typeof DuvidasRoute
   LoginRoute: typeof LoginRoute
+  AdminComunidadeRoute: typeof AdminComunidadeRoute
+  AdminCursosRoute: typeof AdminCursosRoute
+  AdminMoldesRoute: typeof AdminMoldesRoute
+  AdminUsuariosRoute: typeof AdminUsuariosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -141,6 +204,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/comunidade': {
+      id: '/admin/comunidade'
+      path: '/admin/comunidade'
+      fullPath: '/admin/comunidade'
+      preLoaderRoute: typeof AdminComunidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/cursos': {
+      id: '/admin/cursos'
+      path: '/admin/cursos'
+      fullPath: '/admin/cursos'
+      preLoaderRoute: typeof AdminCursosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/moldes': {
+      id: '/admin/moldes'
+      path: '/admin/moldes'
+      fullPath: '/admin/moldes'
+      preLoaderRoute: typeof AdminMoldesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/usuarios': {
+      id: '/admin/usuarios'
+      path: '/admin/usuarios'
+      fullPath: '/admin/usuarios'
+      preLoaderRoute: typeof AdminUsuariosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -151,6 +242,10 @@ const rootRouteChildren: RootRouteChildren = {
   CursosRoute: CursosRoute,
   DuvidasRoute: DuvidasRoute,
   LoginRoute: LoginRoute,
+  AdminComunidadeRoute: AdminComunidadeRoute,
+  AdminCursosRoute: AdminCursosRoute,
+  AdminMoldesRoute: AdminMoldesRoute,
+  AdminUsuariosRoute: AdminUsuariosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -14,7 +14,7 @@ export const categories = [
  { id:'bolsas', name:'Safari', image:necessaire.url, count:14 },
  { id:'decoracao', name:'Comemoração', image:decoracao.url, count:11 },
 ];
-export interface Pattern { id: number; title: string; category: string; image: string; month: string; isUnlocked: boolean; level: string }
+export interface Pattern { id: string | number; title: string; category: string; image: string; month: string; isUnlocked: boolean; level: string; pdfUrl?: string }
 export const patterns: Pattern[] = [
  {id:1,title:'Necessaire Floral',category:'bolsas',image:necessaire.url,month:'2026-12',isUnlocked:true,level:'Iniciante'},
  {id:2,title:'Jogo Americano Ondas',category:'mesa',image:mesa.url,month:'2026-12',isUnlocked:true,level:'Iniciante'},
