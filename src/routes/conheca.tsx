@@ -141,7 +141,12 @@ function Subscribe({
   className?: string;
 }) {
   return (
-    <a className={`cta ${className}`} href="#oferta">
+    <a
+      className={`cta ${className}`}
+      href={siteConfig.checkoutUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       {children}
       <ArrowRight size={18} />
     </a>
@@ -379,6 +384,13 @@ function Index() {
             <div className="pattern-grid">
               {patterns.map((pattern, index) => (
                 <article className="pattern-card" key={pattern.name}>
+                  <a
+                    className="pattern-card-link"
+                    href={siteConfig.checkoutUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Assinar o Clube e conhecer ${pattern.name}`}
+                  >
                   <div className="pattern-image">
                     <img
                       src={pattern.image}
@@ -403,6 +415,7 @@ function Index() {
                       <ArrowRight size={17} />
                     </span>
                   </div>
+                  </a>
                 </article>
               ))}
             </div>

@@ -1,6 +1,6 @@
 export const siteConfig = {
-  checkoutUrl: "https://SEU-LINK-DE-CHECKOUT-HEROSPARK",
-  whatsappUrl: "https://wa.me/5500000000000",
+  checkoutUrl: "https://pay.herospark.com/clube-de-moldes-561892",
+  whatsappUrl: "https://wa.link/5kstjp",
   images: {
     hero: "/images/Casal natalino de feltro artesanal.png",
   },
