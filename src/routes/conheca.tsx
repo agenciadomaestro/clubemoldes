@@ -33,12 +33,12 @@ export const Route = createFileRoute("/conheca")({
   head: () => ({
     meta: [
       {
-        title: "Clube de Moldes | Sua criatividade, uma nova inspiração todo mês",
+        title: "Clube de Moldes | Novos moldes de costura toda semana",
       },
       {
         name: "description",
         content:
-          "Novos moldes de costura em PDF todo mês por R$ 19,90. Comunidade, suporte e 7 dias de garantia. Sem fidelidade: cancele quando quiser.",
+          "Novos moldes de costura em PDF toda semana por R$ 19,90. Comunidade, suporte e 7 dias de garantia. Sem fidelidade: cancele quando quiser.",
       },
       {
         property: "og:title",
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/conheca")({
 const benefits = [
   {
     icon: Sparkles,
-    title: "Novos moldes todo mês",
+    title: "Novos moldes toda semana",
     description: "Sua criatividade sempre renovada com novidades e coleções sazonais.",
   },
   {
@@ -71,6 +71,12 @@ const benefits = [
     icon: Heart,
     title: "Liberdade total",
     description: "Sem fidelidade, sem multa. Você fica porque ama, não porque precisa.",
+  },
+  {
+    icon: FileDown,
+    title: "Peça moldes por foto",
+    description:
+      "Viu um artesanato que amou? Mande a foto e criamos o molde para você. Pode pedir toda semana!",
   },
   {
     icon: UsersRound,
@@ -96,9 +102,14 @@ const faqs = [
       "Sim! Você pode acessar a plataforma e baixar os arquivos em PDF pelo celular ou pelo computador. Depois, é só imprimir em tamanho real, seguindo as orientações do molde.",
   },
   {
-    question: "Chegam moldes novos todo mês?",
+    question: "Chegam moldes novos toda semana?",
     answer:
-      "Sim! Todos os meses você recebe novos moldes e coleções para continuar criando, além do acesso ao catálogo disponível enquanto sua assinatura estiver ativa.",
+      "Sim! Toda semana você recebe novidades e coleções para continuar criando, além do acesso ao catálogo disponível enquanto sua assinatura estiver ativa.",
+  },
+  {
+    question: "Posso pedir um molde específico?",
+    answer:
+      "Sim! Toda semana você pode nos enviar a foto de um artesanato que viu e quer fazer, e a nossa equipe cria o molde em PDF para você.",
   },
   {
     question: "Tem suporte se eu tiver dúvidas?",
@@ -173,7 +184,7 @@ function PlatformMockup({ large = false }: { large?: boolean }) {
           </div>
           <p>Um pouquinho de inspiração, muitas possibilidades.</p>
           <div className="mock-tabs">
-            <span>Moldes do mês</span>
+            <span>Moldes da semana</span>
             <span>Todos os moldes</span>
           </div>
           <div className="mock-grid">
@@ -202,7 +213,7 @@ function Index() {
   return (
     <>
       <div className="announcement">
-        <Sparkles size={13} /> Um novo mês. Novos moldes. Infinitas possibilidades.{" "}
+        <Sparkles size={13} /> Uma nova semana. Novos moldes. Infinitas possibilidades.{" "}
         <Heart size={12} />
       </div>
       <header className="site-header">
@@ -246,7 +257,7 @@ function Index() {
                 <span className="pill-dot" /> ASSINATURA MENSAL · SEM FIDELIDADE
               </span>
               <h1>
-                Novos moldes de costura <em>todo mês,</em> prontos para baixar e
+                Novos moldes de costura <em>toda semana,</em> prontos para baixar e
                 imprimir.
               </h1>
               <p className="hero-price">
@@ -280,10 +291,10 @@ function Index() {
                 <b>Vamos criar?</b>
                 <img
                   src={siteConfig.images.hero}
-                  alt="Necessaire floral ilustrativa na versão mobile da plataforma"
+                  alt="Coleção de Natal ilustrativa na versão mobile da plataforma"
                   fetchPriority="high"
                 />
-                <strong>Necessaire Floral</strong>
+                <strong>Coleção de Natal</strong>
                 <span>
                   <Download size={10} /> Baixar molde em PDF
                 </span>
@@ -384,7 +395,7 @@ function Index() {
             </div>
             <div className="showcase-foot">
               <p>
-                Esses são só o começo. Todo mês, novas possibilidades para suas
+                Esses são só o começo. Toda semana, novas possibilidades para suas
                 mãos.
               </p>
               <Subscribe>Quero acesso aos moldes</Subscribe>
@@ -420,7 +431,12 @@ function Index() {
                   {
                     icon: LayoutGrid,
                     name: "Moldes",
-                    text: "Encontre os moldes do mês e explore por categoria.",
+                    text: "Encontre os moldes da semana e explore por categoria.",
+                  },
+                  {
+                    icon: FileDown,
+                    name: "Pedido de Moldes",
+                    text: "Mande a foto de um artesanato que você viu e criamos o molde para você, toda semana.",
                   },
                   {
                     icon: BookOpen,
@@ -485,7 +501,8 @@ function Index() {
                 <ul>
                   {[
                     "Acesso imediato a todo o catálogo de moldes",
-                    "Novos moldes e coleções todos os meses",
+                    "Novos moldes e coleções toda semana",
+                    "Peça moldes por foto toda semana (nós criamos para você)",
                     "Comunidade exclusiva para trocar e inspirar",
                     "Portal de Dúvidas e suporte",
                     "Download em PDF no celular e no computador",
