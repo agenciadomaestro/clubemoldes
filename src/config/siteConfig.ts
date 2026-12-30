@@ -1,5 +1,4 @@
 import atelie from "@/assets/atelie.asset.json";
-import coelho from "@/assets/coelho.asset.json";
 import decoracao from "@/assets/decoracao.asset.json";
 import necessaire from "@/assets/necessaire.asset.json";
 
@@ -20,7 +19,7 @@ export const patterns = [
   {
     name: "Coelhinha de Pano",
     category: "Infantil",
-    image: coelho.url,
+    image: "/images/Imagem do ChatGPT 28 de dez. de 2026, 15_44_22.webp",
   },
   {
     name: "Guirlanda Maternidade",
