@@ -20,6 +20,9 @@
 .hero-price strong{font-family:'Lora',serif;font-size:22px;color:#8f4b5c;font-weight:500}
 .hero-price strong span{font-family:'DM Sans',sans-serif;font-size:11px}
 .hero-description{font-size:14px;line-height:1.85;color:#75676a;max-width:510px;margin:18px 0 0}
+.hero-photo-request{display:flex;align-items:center;gap:13px;max-width:510px;margin-top:20px;padding:14px 16px;background:#f7e9e6;border:1px solid #d9bac0;border-radius:13px;color:#75676a;font-size:11px;line-height:1.55;text-align:left}
+.hero-photo-request-icon{width:40px;height:40px;display:grid;place-items:center;flex-shrink:0;background:#fff;color:#8f4b5c;border-radius:12px}
+.hero-photo-request strong{display:block;color:#8f4b5c;font-size:12px;margin-bottom:2px}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:26px;border-radius:9px;background:#8f4b5c;color:#fff;padding:15px 22px;font-size:13px;font-weight:700;box-shadow:0 12px 28px #8f4b5c28;transition:transform .2s,background .2s}
 .cta:hover{background:#743a49;transform:translateY(-2px)}
 .micro{display:flex;align-items:center;gap:7px;font-size:10px;color:#75676a;margin-top:15px}
@@ -99,6 +102,24 @@
 .showcase-foot{text-align:center;margin-top:35px}
 .showcase-foot p{font-size:13px;color:#75676a}
 .showcase-foot small{display:block;font-size:9px;color:#75676a;margin-top:14px}
+.photo-request-section{background:#f7ebe8}
+.photo-request-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
+.photo-request-copy>p{max-width:520px;font-size:14px;line-height:1.85;color:#75676a;margin:18px 0 28px}
+.photo-request-steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.photo-request-steps li{display:flex;align-items:flex-start;gap:13px}
+.photo-request-steps li>span{width:39px;height:39px;display:grid;place-items:center;flex-shrink:0;border-radius:12px;background:#fff;color:#8f4b5c}
+.photo-request-steps strong{display:block;font-family:'Lora',serif;font-size:15px;color:#44383a}
+.photo-request-steps p{font-size:11px;color:#75676a;margin-top:5px}
+.photo-request-flow{position:relative;min-height:390px;display:flex;align-items:center;justify-content:center;gap:18px;background:#fdf8f5;border:1px solid #eadfdc;border-radius:24px;padding:42px 24px;box-shadow:0 24px 55px #4c303512}
+.flow-card{width:180px;min-height:205px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff;border:1px solid #e4cdd1;border-radius:18px;padding:22px 15px;box-shadow:0 14px 35px #4c303514}
+.flow-card>span{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:#f1dedf;color:#8f4b5c;margin-bottom:17px}
+.flow-card strong{font-family:'Lora',serif;font-size:14px}
+.flow-card small{font-size:9px;color:#75676a;margin-top:8px}
+.flow-pdf{transform:rotate(3deg)}
+.flow-photo{transform:rotate(-3deg)}
+.flow-arrow{display:flex;flex-direction:column;align-items:center;gap:7px;color:#8f4b5c;flex-shrink:0}
+.flow-arrow span{font-size:8px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.flow-sparkle{position:absolute;right:28px;top:25px;color:#8f4b5c}
 .inside{background:#f5e8e5}
 .inside-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
 .inside-visual{position:relative}
@@ -184,6 +205,7 @@ footer{background:#fdf8f5;color:#75676a}
 .hero{padding:48px 0 60px}
 .hero h1{font-size:39px;letter-spacing:-1.2px}
 .hero-description{font-size:13px}
+.hero-photo-request{font-size:10px;text-align:left}
 .micro{flex-wrap:wrap;justify-content:center}
 .hero-visual{height:430px}
 .laptop{inset:45px 5px 35px 0;padding:7px 7px 14px;border-width:5px}
@@ -203,6 +225,11 @@ footer{background:#fdf8f5;color:#75676a}
 .showcase-heading{display:block}
 .catalog-label{display:inline-flex;margin-top:18px}
 .pattern-image{height:300px}
+.photo-request-grid{grid-template-columns:1fr;gap:45px}
+.photo-request-flow{min-height:330px;padding:30px 14px;gap:10px}
+.flow-card{width:145px;min-height:180px;padding:18px 10px}
+.flow-card strong{font-size:12px}
+.flow-arrow svg{width:20px}
 .inside h2,.faq-grid>div:first-child h2{font-size:31px}
 .platform-mockup.large{height:340px}
 .inside-note{font-size:8px}

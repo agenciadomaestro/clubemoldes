@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
+  Camera,
   Scissors,
   Heart,
   Sparkles,
@@ -270,6 +271,15 @@ function Index() {
                 Tenha uma biblioteca completa sempre atualizada na palma da mão.
                 Entre agora, baixe os moldes que precisar e cancele quando quiser.
               </p>
+              <div className="hero-photo-request">
+                <span className="hero-photo-request-icon">
+                  <Camera size={22} />
+                </span>
+                <span>
+                  <strong>Peça moldes por foto toda semana</strong>
+                  Viu um artesanato que amou? Mande a foto e criamos o molde para você.
+                </span>
+              </div>
               <Subscribe>Quero Assinar o Clube</Subscribe>
               <p className="micro">
                 <ShieldCheck size={14} /> Acesso imediato <span>·</span> Cancele
@@ -301,12 +311,12 @@ function Index() {
               </div>
               <div className="floating-note">
                 <div>
-                  <Check size={17} />
+                  <Camera size={17} />
                 </div>
                 <span>
-                  Mais inspiração.
+                  Peça moldes por foto.
                   <br />
-                  <strong>Mais peças feitas por você.</strong>
+                  <strong>Sua inspiração vira PDF.</strong>
                 </span>
               </div>
               <div className="visual-caption">
@@ -403,6 +413,61 @@ function Index() {
                 Imagens ilustrativas das peças. Os arquivos são disponibilizados
                 na plataforma.
               </small>
+            </div>
+          </div>
+        </section>
+        <section className="photo-request-section section" aria-labelledby="photo-request-title">
+          <div className="container photo-request-grid">
+            <div className="photo-request-copy">
+              <span className="eyebrow">EXCLUSIVO DO CLUBE</span>
+              <h2 id="photo-request-title">Peça moldes por foto</h2>
+              <p>
+                Viu um artesanato que amou? Mande a foto e criamos o molde para
+                você. Pode pedir toda semana!
+              </p>
+              <ol className="photo-request-steps">
+                <li>
+                  <span><Camera size={18} /></span>
+                  <div>
+                    <strong>1. Inspire-se</strong>
+                    <p>Envie a foto da peça que você se inspirou.</p>
+                  </div>
+                </li>
+                <li>
+                  <span><Sparkles size={18} /></span>
+                  <div>
+                    <strong>2. Nós criamos</strong>
+                    <p>Nossa equipe cria o molde em PDF em tamanho real.</p>
+                  </div>
+                </li>
+                <li>
+                  <span><Download size={18} /></span>
+                  <div>
+                    <strong>3. Comece a costurar</strong>
+                    <p>Baixe, imprima e comece a costurar.</p>
+                  </div>
+                </li>
+              </ol>
+              <Subscribe>Quero pedir meus moldes</Subscribe>
+            </div>
+            <div className="photo-request-flow" aria-label="Fluxo para solicitar molde por foto">
+              <div className="flow-card flow-photo">
+                <span><Camera size={28} /></span>
+                <strong>Sua foto de inspiração</strong>
+                <small>A peça que você amou</small>
+              </div>
+              <div className="flow-arrow">
+                <ArrowRight size={26} />
+                <span>nós criamos</span>
+              </div>
+              <div className="flow-card flow-pdf">
+                <span><FileDown size={28} /></span>
+                <strong>Molde pronto em PDF</strong>
+                <small>Tamanho real para imprimir</small>
+              </div>
+              <div className="flow-sparkle">
+                <Sparkles size={22} />
+              </div>
             </div>
           </div>
         </section>
