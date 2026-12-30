@@ -19,6 +19,8 @@ import { supabase } from "@/integrations/supabase/client";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+const PUBLIC_PATHS = ["/login", "/conheca"];
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -81,7 +83,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   beforeLoad: async ({ location }) => {
-    if (typeof window === "undefined" || location.pathname === "/login") return;
+    if (typeof window === "undefined" || PUBLIC_PATHS.includes(location.pathname)) return;
 
     const { data } = await supabase.auth.getSession();
     if (!data.session) {
@@ -139,13 +141,13 @@ function RootComponent() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [authState, setAuthState] = useState({
     pathname,
-    checked: pathname === "/login",
+    checked: PUBLIC_PATHS.includes(pathname),
   });
 
   useEffect(() => {
     let active = true;
 
-    if (pathname === "/login") {
+    if (PUBLIC_PATHS.includes(pathname)) {
       setAuthState({ pathname, checked: true });
     } else {
       setAuthState({ pathname, checked: false });
@@ -179,7 +181,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {authChecked ? (
+      {pathname === "/conheca" ? (
+        <Outlet />
+      ) : authChecked ? (
         <MemberLayout><Outlet /></MemberLayout>
       ) : (
         <div className="auth-loading" aria-live="polite">Verificando sua sessão...</div>

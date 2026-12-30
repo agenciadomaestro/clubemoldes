@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
+import { Route as ConhecaRouteImport } from './routes/conheca'
 import { Route as CursosRouteImport } from './routes/cursos'
 import { Route as DuvidasRouteImport } from './routes/duvidas'
 import { Route as LoginRouteImport } from './routes/login'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const ComunidadeRoute = ComunidadeRouteImport.update({
   id: '/comunidade',
   path: '/comunidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConhecaRoute = ConhecaRouteImport.update({
+  id: '/conheca',
+  path: '/conheca',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CursosRoute = CursosRouteImport.update({
@@ -44,6 +50,7 @@ const LoginRoute = LoginRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/comunidade': typeof ComunidadeRoute
+  '/conheca': typeof ConhecaRoute
   '/cursos': typeof CursosRoute
   '/duvidas': typeof DuvidasRoute
   '/login': typeof LoginRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/comunidade': typeof ComunidadeRoute
+  '/conheca': typeof ConhecaRoute
   '/cursos': typeof CursosRoute
   '/duvidas': typeof DuvidasRoute
   '/login': typeof LoginRoute
@@ -59,21 +67,31 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/comunidade': typeof ComunidadeRoute
+  '/conheca': typeof ConhecaRoute
   '/cursos': typeof CursosRoute
   '/duvidas': typeof DuvidasRoute
   '/login': typeof LoginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/comunidade' | '/cursos' | '/duvidas' | '/login'
+  fullPaths:
+    '/' | '/comunidade' | '/conheca' | '/cursos' | '/duvidas' | '/login'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/comunidade' | '/cursos' | '/duvidas' | '/login'
-  id: '__root__' | '/' | '/comunidade' | '/cursos' | '/duvidas' | '/login'
+  to: '/' | '/comunidade' | '/conheca' | '/cursos' | '/duvidas' | '/login'
+  id:
+    | '__root__'
+    | '/'
+    | '/comunidade'
+    | '/conheca'
+    | '/cursos'
+    | '/duvidas'
+    | '/login'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ComunidadeRoute: typeof ComunidadeRoute
+  ConhecaRoute: typeof ConhecaRoute
   CursosRoute: typeof CursosRoute
   DuvidasRoute: typeof DuvidasRoute
   LoginRoute: typeof LoginRoute
@@ -93,6 +111,13 @@ declare module '@tanstack/react-router' {
       path: '/comunidade'
       fullPath: '/comunidade'
       preLoaderRoute: typeof ComunidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conheca': {
+      id: '/conheca'
+      path: '/conheca'
+      fullPath: '/conheca'
+      preLoaderRoute: typeof ConhecaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cursos': {
@@ -122,6 +147,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ComunidadeRoute: ComunidadeRoute,
+  ConhecaRoute: ConhecaRoute,
   CursosRoute: CursosRoute,
   DuvidasRoute: DuvidasRoute,
   LoginRoute: LoginRoute,
