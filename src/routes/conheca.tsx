@@ -263,7 +263,7 @@ function Index() {
               </h1>
               <p className="hero-price">
                 Sua próxima criação começa com{" "}
-                <strong>
+                <strong className="hero-price-now">
                   R$ 19,90<span>/mês.</span>
                 </strong>
               </p>
@@ -297,6 +297,8 @@ function Index() {
               </div>
               <div className="phone">
                 <div className="phone-notch" />
+                <span className="phone-side-button phone-side-button-top" />
+                <span className="phone-side-button phone-side-button-bottom" />
                 <Scissors size={14} />
                 <b>Vamos criar?</b>
                 <img
@@ -308,6 +310,7 @@ function Index() {
                 <span>
                   <Download size={10} /> Baixar molde em PDF
                 </span>
+                <div className="phone-home-indicator" />
               </div>
               <div className="floating-note">
                 <div>
