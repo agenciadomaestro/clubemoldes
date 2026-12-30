@@ -1,0 +1,17 @@
+.mold-request-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;margin:28px 0 12px;padding:24px 28px;border:1px solid #edd8d6;border-radius:18px;background:linear-gradient(110deg,#fff8f5 0%,#f8ece8 58%,#f2e2df 100%);box-shadow:0 10px 26px #6d37430c}
+.mold-request-icon{display:grid;width:54px;height:54px;place-items:center;border:1px solid #ebcece;border-radius:16px;background:#fff9f7;color:#8e4658}
+.mold-request-copy{min-width:0}
+.mold-request-eyebrow{color:#995564;font-size:10px;font-weight:700;letter-spacing:1.1px}
+.mold-request-copy h2{margin:5px 0;color:#51303a;font-family:Lora,Georgia,serif;font-size:21px;font-weight:600}
+.mold-request-copy p{margin:0;color:#76645f;font-size:13px;line-height:1.6}
+.mold-request-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 18px;border-radius:10px;background:#8e4053;color:#fff;font-size:13px;font-weight:650;white-space:nowrap;transition:background .2s,transform .2s}
+.mold-request-button:hover{transform:translateY(-1px);background:#763447}
+.mold-request-button:focus-visible{outline:3px solid #c9949c;outline-offset:3px}
+
+@media(max-width:767px){
+  .mold-request-card{grid-template-columns:auto minmax(0,1fr);gap:14px;margin:22px 0 8px;padding:18px}
+  .mold-request-icon{width:46px;height:46px;border-radius:13px}
+  .mold-request-copy h2{font-size:18px}
+  .mold-request-copy p{font-size:12px}
+  .mold-request-button{grid-column:1/-1;width:100%}
+}

@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { ArrowRight, Sparkles, Scissors, ArrowLeft, Heart } from 'lucide-react';
+import { ArrowRight, Sparkles, Scissors, ArrowLeft, Heart, ImagePlus } from 'lucide-react';
 import { brand, type Pattern } from '@/data/mockData';
 import { filterPatterns } from '@/data/demoLogic';
 import { PatternCard } from '@/components/pattern-card';
 import { getMemberName, useMemberUser, SearchField } from '@/components/member-layout';
 import { adminSupabase } from '@/integrations/supabase/admin-database';
 import { toast } from 'sonner';
+import '@/mold-request.css';
 
 export const Route = createFileRoute('/')({
   validateSearch: (search: Record<string, unknown>): {
@@ -144,6 +145,17 @@ function Moldes() {
           />
           <span className="photo-caption"><Scissors size={15} /> Feito à mão, feito com amor</span>
         </div>
+      </section>
+      <section className="mold-request-card" aria-labelledby="mold-request-title">
+        <span className="mold-request-icon"><ImagePlus size={25} /></span>
+        <div className="mold-request-copy">
+          <span className="mold-request-eyebrow">ATENDIMENTO PERSONALIZADO</span>
+          <h2 id="mold-request-title">Peça seu molde por foto</h2>
+          <p>Tem uma ideia ou referência? Envie a foto da peça e nossa equipe transforma em molde PDF para você.</p>
+        </div>
+        <a href="https://wa.link/5kstjp" target="_blank" rel="noopener noreferrer" className="mold-request-button">
+          Solicitar meu molde <ArrowRight size={17} />
+        </a>
       </section>
       <section id="moldes" className="patterns-section">
         <div className="section-heading">

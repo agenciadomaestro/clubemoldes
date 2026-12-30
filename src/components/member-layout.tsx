@@ -93,8 +93,9 @@ export function MemberLayout({ children }: { children: ReactNode }) {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [changingPassword, setChangingPassword] = useState(false);
   const memberName = getMemberName(user);
-  const initials = getMemberInitials(memberName);
   const isAdmin = hasAdminClaim(user) || profileAdminId === user?.id;
+  const sidebarName = isAdmin ? 'Everson e Rafaela' : memberName;
+  const initials = isAdmin ? 'ER' : getMemberInitials(memberName);
 
   useEffect(() => {
     let active = true;
@@ -228,7 +229,7 @@ export function MemberLayout({ children }: { children: ReactNode }) {
             </div>}
             <button className="member-profile" onClick={() => setProfile(true)}>
               <span className="avatar">{initials}</span>
-              <span><strong>{memberName}</strong><small>{isAdmin ? 'Administrador' : 'Membro do clube'}</small></span>
+              <span><strong>{sidebarName}</strong><small>{isAdmin ? 'Administrador' : 'Membro do clube'}</small></span>
               <ChevronDown size={15} />
             </button>
             <button className="logout" onClick={signOut}><LogOut size={16} /> Sair da conta</button>

@@ -34,6 +34,6 @@ export const faqs = [
  {question:'Como baixar os moldes no celular?',answer:'Toque em “Baixar Molde”. No Android, o arquivo fica na pasta Downloads. No iPhone, use a opção “Salvar em Arquivos” quando disponível. Nesta demonstração, o arquivo é apenas um exemplo em texto.'},
  {question:'Como baixar os moldes no computador?',answer:'Clique em “Baixar Molde” no card da peça desejada. O arquivo será salvo na pasta Downloads do seu computador. Nesta versão visual, os arquivos são exemplos, não moldes de costura reais.'},
  {question:'Como imprimir meus moldes no tamanho correto?',answer:'Quando os moldes reais estiverem disponíveis, selecione papel A4 e impressão em tamanho real (100%), sem ajustar à página. Confira o quadrado de teste antes de imprimir todas as páginas.'},
- {question:'Todos os moldes estão incluídos no meu acesso?',answer:'Os moldes desta demonstração estão liberados. Na plataforma final, o acesso será definido pelo plano e pelas compras vinculadas à sua conta.'},
- {question:'Quando os novos moldes ficam disponíveis?',answer:'Nossa proposta é trazer novas inspirações todos os meses. A programação definitiva será informada na plataforma final.'},
+ {question:'Todos os moldes estão incluídos no meu acesso?',answer:'Sim! Todos os moldes disponíveis aqui na plataforma estão inclusos no seu acesso. E, se você procurar algo específico que ainda não esteja no catálogo, pode solicitar um molde que a nossa equipe produz para você.'},
+ {question:'Quando novos moldes ficam disponíveis?',answer:'Toda semana lançamos pelo menos um molde novo para inspirar seus projetos! Além das novidades semanais, você também pode enviar sugestões e pedir novos moldes sempre que precisar.'},
 ];
