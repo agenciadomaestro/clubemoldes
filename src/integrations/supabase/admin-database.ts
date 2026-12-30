@@ -37,6 +37,16 @@ export type AdminDatabase = {
         { author_id?: string | null; author_name: string; caption: string; image_url?: string | null },
         { author_id?: string | null; author_name?: string; caption?: string; image_url?: string | null }
       >;
+      community_comments: Table<
+        { id: string; post_id: string; author_id: string; author_name: string; body: string; created_at: string },
+        { post_id: string; author_id: string; author_name: string; body: string },
+        { body?: string }
+      >;
+      community_likes: Table<
+        { id: string; post_id: string; user_id: string; created_at: string },
+        { post_id: string; user_id: string },
+        never
+      >;
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;

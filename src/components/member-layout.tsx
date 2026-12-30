@@ -11,7 +11,6 @@ import {
   Bell,
   ArrowUpRight,
   UserRound,
-  ClipboardList,
   GraduationCap,
   UserCog,
   Shield,
@@ -35,13 +34,17 @@ const adminNavigation = [
   { to: '/admin/moldes' as const, label: 'Cadastrar Moldes', icon: Scissors },
   { to: '/admin/cursos' as const, label: 'Cadastrar Cursos', icon: GraduationCap },
   { to: '/admin/usuarios' as const, label: 'Administrar Usuários', icon: UserCog },
-  { to: '/admin/comunidade' as const, label: 'Administrar Comunidade', icon: ClipboardList },
 ];
 
 const MemberUserContext = createContext<User | null>(null);
+const MemberAdminContext = createContext(false);
 
 export function useMemberUser() {
   return useContext(MemberUserContext);
+}
+
+export function useMemberIsAdmin() {
+  return useContext(MemberAdminContext);
 }
 
 export function getMemberName(user: User | null) {
@@ -188,6 +191,7 @@ export function MemberLayout({ children }: { children: ReactNode }) {
 
   return (
     <MemberUserContext.Provider value={user}>
+      <MemberAdminContext.Provider value={isAdmin}>
       <div className="app-shell">
         <aside className="sidebar">
           <Link to="/" aria-label="Clube de Moldes — início"><Brand /></Link>
@@ -317,6 +321,7 @@ export function MemberLayout({ children }: { children: ReactNode }) {
           </DialogContent>
         </Dialog>
       </div>
+      </MemberAdminContext.Provider>
     </MemberUserContext.Provider>
   );
 }

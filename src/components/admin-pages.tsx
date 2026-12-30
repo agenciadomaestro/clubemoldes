@@ -1,8 +1,9 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { Pencil, Plus, Trash2, Upload } from 'lucide-react';
+import { Pencil, Plus, Trash2, Upload, UserPlus } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeading, useMemberUser } from '@/components/member-layout';
 import { adminSupabase, getDriveDownloadUrl } from '@/integrations/supabase/admin-database';
+import { supabase } from '@/integrations/supabase/client';
 import { getLocalDateValue } from '@/lib/admin-date';
 import '@/admin.css';
 
@@ -363,6 +364,10 @@ export function AdminUsersPage() {
   const [profiles, setProfiles] = useState<ProfileRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [newUserName, setNewUserName] = useState('');
+  const [newUserEmail, setNewUserEmail] = useState('');
+  const [newUserPassword, setNewUserPassword] = useState('');
+  const [creatingUser, setCreatingUser] = useState(false);
 
   async function loadProfiles() {
     const { data, error } = await adminSupabase.from('profiles').select('id,full_name,email,role,created_at').order('created_at', { ascending: false });
@@ -394,8 +399,71 @@ export function AdminUsersPage() {
     toast.success(role === 'admin' ? 'Acesso de administrador concedido.' : 'Acesso de administrador removido.');
   }
 
+  async function createUser(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setCreatingUser(true);
+    try {
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      if (!sessionData.session) throw new Error('Sua sessão expirou. Entre novamente.');
+
+      const response = await fetch('/api/admin/users', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${sessionData.session.access_token}`,
+        },
+        body: JSON.stringify({
+          name: newUserName,
+          email: newUserEmail,
+          password: newUserPassword,
+        }),
+      });
+      const result: unknown = await response.json();
+      if (!response.ok) {
+        const message = result && typeof result === 'object' && 'error' in result && typeof result.error === 'string'
+          ? result.error
+          : 'Não foi possível cadastrar o usuário.';
+        throw new Error(message);
+      }
+
+      setNewUserName('');
+      setNewUserEmail('');
+      setNewUserPassword('');
+      toast.success('Usuário cadastrado e e-mail confirmado.');
+      try {
+        await loadProfiles();
+        setLoadError(false);
+      } catch (error) {
+        setLoadError(true);
+        toast.error('Usuário criado, mas a lista não pôde ser atualizada.', { description: describeError(error) });
+      }
+    } catch (error) {
+      toast.error('Não foi possível cadastrar o usuário.', { description: describeError(error) });
+    } finally {
+      setCreatingUser(false);
+    }
+  }
+
   return (
     <AdminFrame eyebrow="PAINEL ADMINISTRATIVO" title="Administrar Usuários" description="Consulte os perfis cadastrados e gerencie os níveis de acesso.">
+      <form className="admin-panel admin-form" onSubmit={(event) => void createUser(event)}>
+        <div className="admin-panel-heading"><h2>Cadastrar novo usuário</h2></div>
+        <div className="admin-form-grid">
+          <label>Nome
+            <input autoComplete="name" value={newUserName} onChange={(event) => setNewUserName(event.target.value)} required maxLength={120} />
+          </label>
+          <label>E-mail
+            <input type="email" autoComplete="email" value={newUserEmail} onChange={(event) => setNewUserEmail(event.target.value)} required maxLength={254} />
+          </label>
+          <label>Senha (mínimo 8 caracteres)
+            <input type="password" autoComplete="new-password" value={newUserPassword} onChange={(event) => setNewUserPassword(event.target.value)} required minLength={8} maxLength={72} />
+          </label>
+        </div>
+        <button className="primary-button" disabled={creatingUser}>
+          <UserPlus size={16} /> {creatingUser ? 'Cadastrando...' : 'Cadastrar usuário'}
+        </button>
+      </form>
       <section className="admin-panel admin-list">
         <div className="admin-panel-heading"><div><h2>Perfis cadastrados</h2><span>{profiles.length} {profiles.length === 1 ? 'usuário' : 'usuários'}</span></div></div>
         {loading ? <p className="admin-feedback">Carregando usuários...</p> : loadError ? <p className="admin-feedback" role="alert">Não foi possível carregar os usuários.</p> : profiles.length === 0 ? <p className="admin-feedback">Nenhum perfil cadastrado.</p> : profiles.map((profile) => (
