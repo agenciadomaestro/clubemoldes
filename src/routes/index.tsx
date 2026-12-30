@@ -6,6 +6,7 @@ import { filterPatterns } from '@/data/demoLogic';
 import { PatternCard } from '@/components/pattern-card';
 import { getMemberName, useMemberUser, SearchField } from '@/components/member-layout';
 import { adminSupabase } from '@/integrations/supabase/admin-database';
+import { MoldRequestAvailability } from '@/components/mold-request';
 import { toast } from 'sonner';
 import '@/mold-request.css';
 
@@ -153,9 +154,7 @@ function Moldes() {
           <h2 id="mold-request-title">Peça seu molde por foto</h2>
           <p>Tem uma ideia ou referência? Envie a foto da peça e nossa equipe transforma em molde PDF para você.</p>
         </div>
-        <a href="https://wa.link/5kstjp" target="_blank" rel="noopener noreferrer" className="mold-request-button">
-          Solicitar meu molde <ArrowRight size={17} />
-        </a>
+        <MoldRequestAvailability userId={user?.id ?? null} />
       </section>
       <section id="moldes" className="patterns-section">
         <div className="section-heading">

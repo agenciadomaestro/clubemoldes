@@ -14,6 +14,7 @@ import {
   GraduationCap,
   UserCog,
   Shield,
+  ClipboardList,
 } from 'lucide-react';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { User } from '@supabase/supabase-js';
@@ -32,6 +33,7 @@ const navigation = [
 
 const adminNavigation = [
   { to: '/admin/moldes' as const, label: 'Cadastrar Moldes', icon: Scissors },
+  { to: '/admin/pedidos' as const, label: 'Pedidos de Molde', icon: ClipboardList },
   { to: '/admin/cursos' as const, label: 'Cadastrar Cursos', icon: GraduationCap },
   { to: '/admin/usuarios' as const, label: 'Administrar Usuários', icon: UserCog },
 ];

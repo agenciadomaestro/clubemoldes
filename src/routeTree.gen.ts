@@ -15,9 +15,11 @@ import { Route as ConhecaRouteImport } from './routes/conheca'
 import { Route as CursosRouteImport } from './routes/cursos'
 import { Route as DuvidasRouteImport } from './routes/duvidas'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as PedirMoldeRouteImport } from './routes/pedir-molde'
 import { Route as AdminComunidadeRouteImport } from './routes/admin.comunidade'
 import { Route as AdminCursosRouteImport } from './routes/admin.cursos'
 import { Route as AdminMoldesRouteImport } from './routes/admin.moldes'
+import { Route as AdminPedidosRouteImport } from './routes/admin.pedidos'
 import { Route as AdminUsuariosRouteImport } from './routes/admin.usuarios'
 import { Route as ApiAdminUsersRouteImport } from './routes/api.admin.users'
 
@@ -51,6 +53,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PedirMoldeRoute = PedirMoldeRouteImport.update({
+  id: '/pedir-molde',
+  path: '/pedir-molde',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminComunidadeRoute = AdminComunidadeRouteImport.update({
   id: '/admin/comunidade',
   path: '/admin/comunidade',
@@ -64,6 +71,11 @@ const AdminCursosRoute = AdminCursosRouteImport.update({
 const AdminMoldesRoute = AdminMoldesRouteImport.update({
   id: '/admin/moldes',
   path: '/admin/moldes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPedidosRoute = AdminPedidosRouteImport.update({
+  id: '/admin/pedidos',
+  path: '/admin/pedidos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminUsuariosRoute = AdminUsuariosRouteImport.update({
@@ -84,9 +96,11 @@ export interface FileRoutesByFullPath {
   '/cursos': typeof CursosRoute
   '/duvidas': typeof DuvidasRoute
   '/login': typeof LoginRoute
+  '/pedir-molde': typeof PedirMoldeRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/cursos': typeof AdminCursosRoute
   '/admin/moldes': typeof AdminMoldesRoute
+  '/admin/pedidos': typeof AdminPedidosRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/api/admin/users': typeof ApiAdminUsersRoute
 }
@@ -97,9 +111,11 @@ export interface FileRoutesByTo {
   '/cursos': typeof CursosRoute
   '/duvidas': typeof DuvidasRoute
   '/login': typeof LoginRoute
+  '/pedir-molde': typeof PedirMoldeRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/cursos': typeof AdminCursosRoute
   '/admin/moldes': typeof AdminMoldesRoute
+  '/admin/pedidos': typeof AdminPedidosRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/api/admin/users': typeof ApiAdminUsersRoute
 }
@@ -111,9 +127,11 @@ export interface FileRoutesById {
   '/cursos': typeof CursosRoute
   '/duvidas': typeof DuvidasRoute
   '/login': typeof LoginRoute
+  '/pedir-molde': typeof PedirMoldeRoute
   '/admin/comunidade': typeof AdminComunidadeRoute
   '/admin/cursos': typeof AdminCursosRoute
   '/admin/moldes': typeof AdminMoldesRoute
+  '/admin/pedidos': typeof AdminPedidosRoute
   '/admin/usuarios': typeof AdminUsuariosRoute
   '/api/admin/users': typeof ApiAdminUsersRoute
 }
@@ -126,9 +144,11 @@ export interface FileRouteTypes {
     | '/cursos'
     | '/duvidas'
     | '/login'
+    | '/pedir-molde'
     | '/admin/comunidade'
     | '/admin/cursos'
     | '/admin/moldes'
+    | '/admin/pedidos'
     | '/admin/usuarios'
     | '/api/admin/users'
   fileRoutesByTo: FileRoutesByTo
@@ -139,9 +159,11 @@ export interface FileRouteTypes {
     | '/cursos'
     | '/duvidas'
     | '/login'
+    | '/pedir-molde'
     | '/admin/comunidade'
     | '/admin/cursos'
     | '/admin/moldes'
+    | '/admin/pedidos'
     | '/admin/usuarios'
     | '/api/admin/users'
   id:
@@ -152,9 +174,11 @@ export interface FileRouteTypes {
     | '/cursos'
     | '/duvidas'
     | '/login'
+    | '/pedir-molde'
     | '/admin/comunidade'
     | '/admin/cursos'
     | '/admin/moldes'
+    | '/admin/pedidos'
     | '/admin/usuarios'
     | '/api/admin/users'
   fileRoutesById: FileRoutesById
@@ -166,9 +190,11 @@ export interface RootRouteChildren {
   CursosRoute: typeof CursosRoute
   DuvidasRoute: typeof DuvidasRoute
   LoginRoute: typeof LoginRoute
+  PedirMoldeRoute: typeof PedirMoldeRoute
   AdminComunidadeRoute: typeof AdminComunidadeRoute
   AdminCursosRoute: typeof AdminCursosRoute
   AdminMoldesRoute: typeof AdminMoldesRoute
+  AdminPedidosRoute: typeof AdminPedidosRoute
   AdminUsuariosRoute: typeof AdminUsuariosRoute
   ApiAdminUsersRoute: typeof ApiAdminUsersRoute
 }
@@ -217,6 +243,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pedir-molde': {
+      id: '/pedir-molde'
+      path: '/pedir-molde'
+      fullPath: '/pedir-molde'
+      preLoaderRoute: typeof PedirMoldeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/comunidade': {
       id: '/admin/comunidade'
       path: '/admin/comunidade'
@@ -236,6 +269,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/moldes'
       fullPath: '/admin/moldes'
       preLoaderRoute: typeof AdminMoldesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/pedidos': {
+      id: '/admin/pedidos'
+      path: '/admin/pedidos'
+      fullPath: '/admin/pedidos'
+      preLoaderRoute: typeof AdminPedidosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/usuarios': {
@@ -262,9 +302,11 @@ const rootRouteChildren: RootRouteChildren = {
   CursosRoute: CursosRoute,
   DuvidasRoute: DuvidasRoute,
   LoginRoute: LoginRoute,
+  PedirMoldeRoute: PedirMoldeRoute,
   AdminComunidadeRoute: AdminComunidadeRoute,
   AdminCursosRoute: AdminCursosRoute,
   AdminMoldesRoute: AdminMoldesRoute,
+  AdminPedidosRoute: AdminPedidosRoute,
   AdminUsuariosRoute: AdminUsuariosRoute,
   ApiAdminUsersRoute: ApiAdminUsersRoute,
 }

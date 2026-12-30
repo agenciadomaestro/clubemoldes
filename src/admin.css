@@ -31,6 +31,13 @@
 .admin-role{padding:6px 9px;border-radius:20px;background:#f5f0ec;color:#786a62;font-size:11px;font-weight:700}
 .admin-role.is-admin{background:#f9e8eb;color:#984b5d}
 .admin-user-item .admin-list-copy span:last-child{font-size:11px}
+.admin-mold-request-item>a{flex:0 0 96px}
+.admin-mold-request-item>a img{display:block;width:96px;height:86px;object-fit:cover;border-radius:9px;background:#f8f1ed}
+.admin-mold-request-item .admin-list-copy a{display:inline-flex;align-items:center;gap:5px}
+.admin-mold-request-actions{flex-wrap:wrap}
+.admin-mold-request-actions label{display:grid;gap:5px;color:#786a62;font-size:11px;font-weight:650}
+.admin-mold-request-actions select{min-height:36px;padding:6px 26px 6px 9px;border:1px solid #eadfd9;border-radius:8px;background:#fff;color:#66564e;font:inherit;font-size:12px}
+.admin-mold-request-actions select:disabled{opacity:.6}
 
 @media(max-width:767px){
   .admin-panel{padding:18px;border-radius:12px}
@@ -43,4 +50,7 @@
   .admin-row-actions{width:100%;justify-content:flex-start;padding-left:72px}
   .admin-user-item .admin-row-actions{padding-left:0}
   .admin-post-item .admin-list-copy{width:100%}
+  .admin-mold-request-item>a{flex-basis:60px}
+  .admin-mold-request-item>a img{width:60px;height:56px}
+  .admin-mold-request-actions{padding-left:0}
 }

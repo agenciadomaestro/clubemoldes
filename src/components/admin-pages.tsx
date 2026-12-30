@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { Pencil, Plus, Trash2, Upload, UserPlus } from 'lucide-react';
+import { Download, Pencil, Plus, Trash2, Upload, UserPlus } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeading, useMemberUser } from '@/components/member-layout';
 import { adminSupabase, getDriveDownloadUrl } from '@/integrations/supabase/admin-database';
@@ -37,6 +37,25 @@ type ProfileRow = {
   role: string;
   created_at: string;
 };
+type MoldRequestStatus = 'pending' | 'in_production' | 'completed';
+type MoldRequestRow = {
+  id: string;
+  user_id: string;
+  user_name: string;
+  user_email: string;
+  photo_url: string;
+  notes: string;
+  status: MoldRequestStatus;
+  created_at: string;
+  photo_signed_url: string;
+  photo_download_url: string;
+};
+
+const moldRequestStatuses: { value: MoldRequestStatus; label: string }[] = [
+  { value: 'pending', label: 'Pendente' },
+  { value: 'in_production', label: 'Em produção' },
+  { value: 'completed', label: 'Concluído' },
+];
 
 function describeError(error: unknown) {
   return error instanceof Error ? error.message : 'Tente novamente mais tarde.';
@@ -533,6 +552,144 @@ export function AdminCommunityPage() {
             {post.image_url && <img src={post.image_url} alt="" />}
             <div className="admin-list-copy"><strong>{post.author_name}</strong><span>{new Date(post.created_at).toLocaleString('pt-BR')}</span><p>{post.caption}</p></div>
             <div className="admin-row-actions"><button type="button" onClick={() => void deletePost(post)}><Trash2 size={17} /> Excluir</button></div>
+          </article>
+        ))}
+      </section>
+    </AdminFrame>
+  );
+}
+
+export function AdminMoldRequestsPage() {
+  const [requests, setRequests] = useState<MoldRequestRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [updatingId, setUpdatingId] = useState<string | null>(null);
+
+  async function loadRequests() {
+    const { data, error } = await adminSupabase
+      .from('mold_requests')
+      .select('id,user_id,user_name,user_email,photo_url,notes,status,created_at')
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+    if (!data) throw new Error('O Supabase retornou uma lista de pedidos vazia inesperada.');
+
+    const requestsWithPhotos = await Promise.all(data.map(async (request) => {
+      const [signedResponse, downloadResponse] = await Promise.all([
+        adminSupabase.storage.from('mold-request-photos').createSignedUrl(request.photo_url, 3600),
+        adminSupabase.storage.from('mold-request-photos').createSignedUrl(request.photo_url, 3600, { download: true }),
+      ]);
+      if (signedResponse.error) throw signedResponse.error;
+      if (downloadResponse.error) throw downloadResponse.error;
+      return {
+        ...request,
+        photo_signed_url: signedResponse.data.signedUrl,
+        photo_download_url: downloadResponse.data.signedUrl,
+      };
+    }));
+    setRequests(requestsWithPhotos);
+  }
+
+  useEffect(() => {
+    let active = true;
+    void loadRequests()
+      .catch((error: unknown) => {
+        if (active) {
+          setLoadError(true);
+          toast.error('Não foi possível carregar os pedidos de molde.', { description: describeError(error) });
+        }
+      })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  async function updateStatus(requestId: string, status: MoldRequestStatus) {
+    setUpdatingId(requestId);
+    try {
+      const { error } = await adminSupabase.from('mold_requests').update({ status }).eq('id', requestId);
+      if (error) throw error;
+      setRequests((current) => current.map((request) => (
+        request.id === requestId ? { ...request, status } : request
+      )));
+      toast.success('Status do pedido atualizado.');
+    } catch (error) {
+      toast.error('Não foi possível atualizar o status do pedido.', { description: describeError(error) });
+    } finally {
+      setUpdatingId(null);
+    }
+  }
+
+  async function deleteRequest(request: MoldRequestRow) {
+    if (!window.confirm(`Excluir o pedido de ${request.user_name}?`)) return;
+    let requestDeleted = false;
+    try {
+      const { error } = await adminSupabase.from('mold_requests').delete().eq('id', request.id);
+      if (error) throw error;
+      requestDeleted = true;
+      setRequests((current) => current.filter((item) => item.id !== request.id));
+      const { error: photoError } = await adminSupabase.storage
+        .from('mold-request-photos')
+        .remove([request.photo_url]);
+      if (photoError) {
+        toast.error('O pedido foi excluído, mas não foi possível remover a foto.', {
+          description: photoError.message,
+        });
+        return;
+      }
+      toast.success('Pedido excluído.');
+    } catch (error) {
+      toast.error(
+        requestDeleted ? 'O pedido foi excluído, mas não foi possível remover a foto.' : 'Não foi possível excluir o pedido.',
+        { description: describeError(error) },
+      );
+    }
+  }
+
+  return (
+    <AdminFrame
+      eyebrow="PAINEL ADMINISTRATIVO"
+      title="Pedidos de Molde"
+      description="Consulte as referências enviadas pelas alunas e acompanhe a produção de cada molde."
+    >
+      <section className="admin-panel admin-list">
+        <div className="admin-panel-heading">
+          <div><h2>Pedidos recebidos</h2><span>{requests.length} {requests.length === 1 ? 'pedido' : 'pedidos'}</span></div>
+        </div>
+        {loading ? <p className="admin-feedback">Carregando pedidos...</p> : loadError ? (
+          <p className="admin-feedback" role="alert">Não foi possível carregar os pedidos.</p>
+        ) : requests.length === 0 ? (
+          <p className="admin-feedback">Nenhum pedido recebido.</p>
+        ) : requests.map((request) => (
+          <article className="admin-list-item admin-mold-request-item" key={request.id}>
+            <a href={request.photo_signed_url} target="_blank" rel="noreferrer" aria-label={`Ampliar foto de ${request.user_name}`}>
+              <img src={request.photo_signed_url} alt={`Referência enviada por ${request.user_name}`} />
+            </a>
+            <div className="admin-list-copy">
+              <strong>{request.user_name}</strong>
+              <span>{request.user_email}</span>
+              <span>{new Date(request.created_at).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}</span>
+              {request.notes && <p>{request.notes}</p>}
+              <a href={request.photo_download_url} download>
+                <Download size={14} /> Baixar foto
+              </a>
+            </div>
+            <div className="admin-row-actions admin-mold-request-actions">
+              <label>
+                Status
+                <select
+                  value={request.status}
+                  disabled={updatingId === request.id}
+                  onChange={(event) => {
+                    const selectedStatus = moldRequestStatuses.find(({ value }) => value === event.target.value);
+                    if (selectedStatus) void updateStatus(request.id, selectedStatus.value);
+                  }}
+                >
+                  {moldRequestStatuses.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+                </select>
+              </label>
+              <button type="button" aria-label={`Excluir pedido de ${request.user_name}`} onClick={() => void deleteRequest(request)}>
+                <Trash2 size={17} /> Excluir
+              </button>
+            </div>
           </article>
         ))}
       </section>

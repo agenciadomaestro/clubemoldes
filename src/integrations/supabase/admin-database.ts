@@ -47,6 +47,37 @@ export type AdminDatabase = {
         { post_id: string; user_id: string },
         never
       >;
+      mold_requests: Table<
+        {
+          id: string;
+          user_id: string;
+          user_name: string;
+          user_email: string;
+          photo_url: string;
+          notes: string;
+          status: 'pending' | 'in_production' | 'completed';
+          created_at: string;
+          next_available_at: string;
+        },
+        {
+          user_id: string;
+          user_name: string;
+          user_email: string;
+          photo_url: string;
+          notes?: string;
+          status?: 'pending' | 'in_production' | 'completed';
+          created_at?: string;
+          next_available_at?: string;
+        },
+        {
+          user_name?: string;
+          user_email?: string;
+          photo_url?: string;
+          notes?: string;
+          status?: 'pending' | 'in_production' | 'completed';
+          next_available_at?: string;
+        }
+      >;
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
