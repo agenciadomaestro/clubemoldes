@@ -250,7 +250,7 @@ function Index() {
           )}
         </div>
       </header>
-      <main>
+      <main className="sales-main">
         <section id="inicio" className="hero">
           <div className="container hero-grid">
             <div className="hero-copy">
