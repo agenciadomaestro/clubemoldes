@@ -396,7 +396,7 @@ function Index() {
                   </div>
                   <div className="pattern-info">
                     <div>
-                      <p>{pattern.category}</p>
+                      {pattern.category && <p>{pattern.category}</p>}
                       <h3>{pattern.name}</h3>
                     </div>
                     <span>
