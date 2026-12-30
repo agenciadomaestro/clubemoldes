@@ -95,27 +95,27 @@ const faqs = [
   {
     question: "Como recebo meu acesso?",
     answer:
-      "Assim que seu pagamento for aprovado na HeroSpark, você recebe por e-mail as informações para acessar o Clube de Moldes. Confira também sua caixa de spam.",
+      "Assim que seu pagamento for aprovado na HeroSpark, você recebe automaticamente no seu e-mail o link e os dados para acessar o Clube de Moldes. Confira também sua caixa de spam.",
   },
   {
     question: "Consigo baixar os moldes pelo celular?",
     answer:
-      "Sim! Você pode acessar a plataforma e baixar os arquivos em PDF pelo celular ou pelo computador. Depois, é só imprimir em tamanho real, seguindo as orientações do molde.",
+      "Sim! Você pode acessar a plataforma e baixar os arquivos em PDF pelo celular, tablet ou computador. Depois, é só imprimir em folha A4 em tamanho real, seguindo as orientações do molde.",
   },
   {
     question: "Chegam moldes novos toda semana?",
     answer:
-      "Sim! Toda semana você recebe novidades e coleções para continuar criando, além do acesso ao catálogo disponível enquanto sua assinatura estiver ativa.",
+      "Sim! Toda semana você recebe novos moldes e coleções para continuar criando, além do acesso a todo o catálogo disponível enquanto sua assinatura estiver ativa.",
   },
   {
     question: "Posso pedir um molde específico?",
     answer:
-      "Sim! Toda semana você pode nos enviar a foto de um artesanato que viu e quer fazer, e a nossa equipe cria o molde em PDF para você.",
+      "Sim! Toda semana você pode enviar a foto de um artesanato que viu e amou, e a nossa equipe cria o molde em PDF em tamanho real para você.",
   },
   {
     question: "Tem suporte se eu tiver dúvidas?",
     answer:
-      "Sim! Você pode tirar suas dúvidas no Portal de Dúvidas e compartilhar suas experiências na comunidade exclusiva. Nosso suporte também está disponível pelo WhatsApp.",
+      "Sim! Você pode tirar suas dúvidas no Portal de Dúvidas e compartilhar suas peças na comunidade exclusiva. Nosso suporte também está disponível pelo WhatsApp.",
   },
 ];
 
@@ -635,7 +635,7 @@ function Index() {
             </div>
             <div className="faq-panel">
               <h3>Para você não ficar com nenhuma dúvida</h3>
-              <Accordion type="single" collapsible>
+              <Accordion type="single" collapsible defaultValue="faq-0">
                 {faqs.map((faq, index) => (
                   <AccordionItem value={`faq-${index}`} key={faq.question}>
                     <AccordionTrigger>{faq.question}</AccordionTrigger>

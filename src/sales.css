@@ -166,7 +166,12 @@
 .faq-panel>h3{font-family:'Lora',serif;font-size:19px;margin-bottom:10px}
 .faq-panel [data-radix-accordion-item]{border-color:#e6d7d4}
 .faq-panel button{font-size:13px;padding:20px 0}
-.faq-panel [data-radix-accordion-content]{font-size:12px;color:#75676a;line-height:1.8}
+.faq-panel [role="region"]{overflow:hidden;font-size:12px;color:#75676a;line-height:1.8}
+.faq-panel [role="region"][data-state="open"]{animation:sales-faq-down .28s ease-out}
+.faq-panel [role="region"][data-state="closed"]{animation:sales-faq-up .28s ease-out}
+.faq-panel [role="region"]>div{padding-bottom:20px}
+@keyframes sales-faq-down{from{height:0;opacity:0}to{height:var(--radix-accordion-content-height);opacity:1}}
+@keyframes sales-faq-up{from{height:var(--radix-accordion-content-height);opacity:1}to{height:0;opacity:0}}
 .closing{padding:85px 20px;background:#8f4b5c;color:#fff;text-align:center}
 .closing svg{margin:0 auto 18px}
 .closing h2{font-family:'Lora',serif;font-size:36px;font-weight:500;line-height:1.3}
