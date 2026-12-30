@@ -1,223 +1,610 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  Check,
+  Scissors,
   Heart,
-  Printer,
   Sparkles,
-  Smartphone,
-  Video,
+  Download,
+  ShieldCheck,
+  UsersRound,
+  Check,
+  LockKeyhole,
+  BookOpen,
+  MessageCircle,
+  LayoutGrid,
+  ChevronRight,
+  Menu,
+  X,
+  Flower2,
+  FileDown,
+  Monitor,
 } from "lucide-react";
-
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { brand, categories } from "@/data/mockData";
-
-const CHECKOUT_URL = "https://SEU-LINK-DE-CHECKOUT-HEROSPARK";
-
-const benefits = [
-  "Moldes testados e prontos para imprimir em tamanho real",
-  "Novos moldes e coleções liberados todo mês",
-  "Passo a passo organizado por categoria e dificuldade",
-  "Acesso imediato pelo celular, tablet ou computador",
-];
-
-const previews = [
-  { title: "Bonequinha Primavera", category: "Infantil", image: categories[2].image },
-  { title: "Ursinho Dorminhoco", category: "Infantil", image: categories[2].image },
-  { title: "Guirlanda Maternidade", category: "Decoração", image: categories[5].image },
-  { title: "Chaveiro Coração", category: "Presentes", image: categories[4].image },
-];
-
-const faqs = [
-  {
-    question: "Como recebo meu acesso?",
-    answer:
-      "Seu acesso chega automaticamente no e-mail logo após a confirmação do pagamento.",
-  },
-  {
-    question: "Os moldes vêm prontos para imprimir?",
-    answer: "Sim. Os moldes são disponibilizados em PDF, prontos para impressão em folha A4.",
-  },
-  {
-    question: "Posso cancelar quando quiser?",
-    answer: "Sim. Você pode cancelar quando quiser, sem fidelidade.",
-  },
-  {
-    question: "Preciso ter experiência com feltro?",
-    answer: "Não. Nossa biblioteca foi pensada para atender desde iniciantes até artesãs avançadas.",
-  },
-];
+import { patterns, siteConfig } from "@/config/siteConfig";
+import "@/sales.css";
 
 export const Route = createFileRoute("/conheca")({
   head: () => ({
     meta: [
-      { title: "Conheça o Clube de Moldes" },
+      {
+        title: "Clube de Moldes | Sua criatividade, uma nova inspiração todo mês",
+      },
       {
         name: "description",
         content:
-          "Moldes de feltro prontos para imprimir, passo a passo detalhado e novidades todo mês.",
+          "Novos moldes de costura em PDF todo mês por R$ 19,90. Comunidade, suporte e 7 dias de garantia. Sem fidelidade: cancele quando quiser.",
       },
+      {
+        property: "og:title",
+        content: "Clube de Moldes — R$ 19,90/mês",
+      },
+      {
+        property: "og:description",
+        content:
+          "Mais inspiração para costurar. Moldes em tamanho real, comunidade e liberdade para cancelar quando quiser.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: SalesLanding,
+  component: Index,
 });
 
-function SalesLanding() {
+const benefits = [
+  {
+    icon: Sparkles,
+    title: "Novos moldes todo mês",
+    description: "Sua criatividade sempre renovada com novidades e coleções sazonais.",
+  },
+  {
+    icon: FileDown,
+    title: "PDF em tamanho real",
+    description: "Baixe no celular ou no PC, imprima e comece a costurar.",
+  },
+  {
+    icon: Heart,
+    title: "Liberdade total",
+    description: "Sem fidelidade, sem multa. Você fica porque ama, não porque precisa.",
+  },
+  {
+    icon: UsersRound,
+    title: "Comunidade & suporte",
+    description: "Compartilhe suas peças, troque ideias e tire suas dúvidas.",
+  },
+];
+
+const faqs = [
+  {
+    question: "Tem fidelidade ou multa se eu cancelar?",
+    answer:
+      "Não! Não há fidelidade nem multa. Você pode cancelar sua assinatura a qualquer momento, com total liberdade.",
+  },
+  {
+    question: "Como recebo meu acesso?",
+    answer:
+      "Assim que seu pagamento for aprovado na HeroSpark, você recebe por e-mail as informações para acessar o Clube de Moldes. Confira também sua caixa de spam.",
+  },
+  {
+    question: "Consigo baixar os moldes pelo celular?",
+    answer:
+      "Sim! Você pode acessar a plataforma e baixar os arquivos em PDF pelo celular ou pelo computador. Depois, é só imprimir em tamanho real, seguindo as orientações do molde.",
+  },
+  {
+    question: "Chegam moldes novos todo mês?",
+    answer:
+      "Sim! Todos os meses você recebe novos moldes e coleções para continuar criando, além do acesso ao catálogo disponível enquanto sua assinatura estiver ativa.",
+  },
+  {
+    question: "Tem suporte se eu tiver dúvidas?",
+    answer:
+      "Sim! Você pode tirar suas dúvidas no Portal de Dúvidas e compartilhar suas experiências na comunidade exclusiva. Nosso suporte também está disponível pelo WhatsApp.",
+  },
+];
+
+function Brand() {
   return (
-    <main className="sales-page">
-      <header className="sales-header">
-        <Link to="/" className="sales-brand" aria-label="Clube de Moldes">
-          <span className="sales-brand-mark">
-            <Heart size={21} fill="currentColor" />
-          </span>
-          <span>{brand.name}</span>
-        </Link>
-        <Link to="/login" className="sales-login">
-          Já sou aluna <ArrowRight size={16} />
-        </Link>
-      </header>
+    <span className="brand">
+      <span className="brand-icon">
+        <Scissors size={22} strokeWidth={1.5} />
+      </span>
+      <span>
+        clube de <strong>moldes</strong>
+        <small>FEITO PARA SUA CRIATIVIDADE</small>
+      </span>
+    </span>
+  );
+}
 
-      <section className="sales-hero">
-        <div className="sales-hero-copy">
-          <span className="sales-eyebrow">
-            <Sparkles size={14} /> PARA QUEM AMA CRIAR COM AS MÃOS
-          </span>
-          <h1>Pequenos pontos. Grandes possibilidades.</h1>
-          <p>
-            Acesse uma biblioteca exclusiva de moldes em feltro prontos para
-            imprimir, passo a passo detalhado e novidades todo mês para
-            encantar seus clientes e lucrar mais com seu artesanato.
-          </p>
-          <a href="#oferta" className="sales-primary-button">
-            Quero fazer parte do Clube <ArrowRight size={18} />
-          </a>
-          <div className="sales-reassurance">
-            <Check size={15} /> Acesso imediato após a confirmação
-          </div>
-        </div>
-        <div className="sales-hero-visual">
-          <img src={brand.hero} alt="Materiais e peças de feltro em um ateliê acolhedor" />
-          <div className="sales-visual-card sales-visual-card-top">
-            <Printer size={20} />
-            <span>
-              <strong>Prontos para imprimir</strong>
-              PDF em tamanho real
-            </span>
-          </div>
-          <div className="sales-visual-card sales-visual-card-bottom">
-            <Sparkles size={20} />
-            <span>
-              <strong>Novidades todo mês</strong>
-              Sempre algo novo para criar
-            </span>
-          </div>
-        </div>
-      </section>
+function Subscribe({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <a className={`cta ${className}`} href="#oferta">
+      {children}
+      <ArrowRight size={18} />
+    </a>
+  );
+}
 
-      <section className="sales-benefits" aria-labelledby="benefits-title">
-        <div className="sales-section-heading">
-          <span className="sales-eyebrow">SEU NOVO CANTINHO DE CRIAÇÃO</span>
-          <h2 id="benefits-title">O que você vai encontrar no Clube</h2>
-        </div>
-        <div className="sales-benefit-grid">
-          {[
-            { icon: Printer, title: "Impressão fácil", text: benefits[0] },
-            { icon: Sparkles, title: "Sempre novidades", text: benefits[1] },
-            { icon: Video, title: "Passo a passo", text: benefits[2] },
-            { icon: Smartphone, title: "Acesso em qualquer lugar", text: benefits[3] },
-          ].map(({ icon: Icon, title, text }) => (
-            <article className="sales-benefit-card" key={title}>
-              <span>
-                <Icon size={22} />
-              </span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="sales-preview" aria-labelledby="preview-title">
-        <div className="sales-section-heading sales-section-heading-row">
+function PlatformMockup({ large = false }: { large?: boolean }) {
+  return (
+    <div
+      className={`platform-mockup ${large ? "large" : ""}`}
+      aria-label="Ilustração da plataforma Clube de Moldes"
+    >
+      <div className="browser-bar">
+        <span />
+        <span />
+        <span />
+        <div>clubedemoldes · seu espaço de criar</div>
+        <LockKeyhole size={10} />
+      </div>
+      <div className="platform-shell">
+        <aside>
+          <Scissors size={23} />
+          <b>clube de moldes</b>
+          <div className="mock-active">
+            <LayoutGrid size={11} /> Moldes
+          </div>
           <div>
-            <span className="sales-eyebrow">UM PREVIEW DA SUA PRÓXIMA CRIAÇÃO</span>
-            <h2 id="preview-title">Uma biblioteca cheia de possibilidades</h2>
+            <BookOpen size={11} /> Cursos
           </div>
-          <p>Escolha um projeto, imprima o molde e comece a criar com carinho.</p>
-        </div>
-        <div className="sales-preview-grid">
-          {previews.map((pattern) => (
-            <article className="sales-preview-card" key={pattern.title}>
-              <div>
-                <img src={pattern.image} alt={pattern.title} loading="lazy" />
-                <span>{pattern.category}</span>
+          <div>
+            <UsersRound size={11} /> Comunidade
+          </div>
+          <div>
+            <MessageCircle size={11} /> Dúvidas
+          </div>
+          <small>Feito com carinho ♡</small>
+        </aside>
+        <div className="mock-content">
+          <div className="mock-greeting">
+            Seu próximo projeto começa aqui <span>♡</span>
+          </div>
+          <p>Um pouquinho de inspiração, muitas possibilidades.</p>
+          <div className="mock-tabs">
+            <span>Moldes do mês</span>
+            <span>Todos os moldes</span>
+          </div>
+          <div className="mock-grid">
+            {patterns.slice(0, 3).map((pattern) => (
+              <div key={pattern.name}>
+                <img src={pattern.image} alt="" />
+                <b>{pattern.name}</b>
+                <small>PDF · Tamanho real</small>
               </div>
-              <h3>{pattern.title}</h3>
-              <p>Molde em PDF · Passo a passo</p>
-            </article>
-          ))}
+            ))}
+          </div>
+          <div className="mock-bottom">
+            <Sparkles size={13} /> Novos moldes. Novas possibilidades.
+          </div>
         </div>
-      </section>
+      </div>
+    </div>
+  );
+}
 
-      <section className="sales-offer" id="oferta" aria-labelledby="offer-title">
-        <span className="sales-eyebrow">COMECE HOJE MESMO</span>
-        <h2 id="offer-title">Seu próximo projeto está a um clique</h2>
-        <div className="sales-offer-card">
-          <div className="sales-offer-heading">
-            <span className="sales-offer-icon">
-              <Heart size={25} fill="currentColor" />
-            </span>
-            <div>
-              <h3>Assinatura Clube de Moldes</h3>
-              <p>Crie mais, inspire-se e venda com confiança.</p>
+function Index() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+
+  return (
+    <>
+      <div className="announcement">
+        <Sparkles size={13} /> Um novo mês. Novos moldes. Infinitas possibilidades.{" "}
+        <Heart size={12} />
+      </div>
+      <header className="site-header">
+        <div className="container header-inner">
+          <a href="#inicio" aria-label="Clube de Moldes, início">
+            <Brand />
+          </a>
+          <nav
+            aria-label="Navegação principal"
+            className={menuOpen ? "nav open" : "nav"}
+          >
+            <a href="#como-funciona" onClick={() => setMenuOpen(false)}>
+              Como funciona
+            </a>
+            <a href="#moldes" onClick={() => setMenuOpen(false)}>
+              Os moldes
+            </a>
+            <a href="#duvidas" onClick={() => setMenuOpen(false)}>
+              Dúvidas
+            </a>
+          </nav>
+          <Link className="header-cta" to="/login">
+            Já sou aluna <ArrowRight size={15} />
+          </Link>
+          {ready && (
+            <button
+              className="menu-button"
+              aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              {menuOpen ? <X /> : <Menu />}
+            </button>
+          )}
+        </div>
+      </header>
+      <main>
+        <section id="inicio" className="hero">
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <span className="pill">
+                <span className="pill-dot" /> ASSINATURA MENSAL · SEM FIDELIDADE
+              </span>
+              <h1>
+                Novos moldes de costura <em>todo mês,</em> prontos para baixar e
+                imprimir.
+              </h1>
+              <p className="hero-price">
+                Sua próxima criação começa com{" "}
+                <strong>
+                  R$ 19,90<span>/mês.</span>
+                </strong>
+              </p>
+              <p className="hero-description">
+                Tenha uma biblioteca completa sempre atualizada na palma da mão.
+                Entre agora, baixe os moldes que precisar e cancele quando quiser.
+              </p>
+              <Subscribe>Quero Assinar o Clube</Subscribe>
+              <p className="micro">
+                <ShieldCheck size={14} /> Acesso imediato <span>·</span> Cancele
+                quando quiser <span>·</span> 7 dias de garantia
+              </p>
+            </div>
+            <div className="hero-visual">
+              <div className="visual-topline">
+                <span>UM CANTINHO SÓ SEU PARA CRIAR</span>
+                <Flower2 size={29} strokeWidth={1} />
+              </div>
+              <div className="laptop">
+                <PlatformMockup />
+                <div className="laptop-base" />
+              </div>
+              <div className="phone">
+                <div className="phone-notch" />
+                <Scissors size={14} />
+                <b>Vamos criar?</b>
+                <img
+                  src={siteConfig.images.hero}
+                  alt="Necessaire floral ilustrativa na versão mobile da plataforma"
+                  fetchPriority="high"
+                />
+                <strong>Necessaire Floral</strong>
+                <span>
+                  <Download size={10} /> Baixar molde em PDF
+                </span>
+              </div>
+              <div className="floating-note">
+                <div>
+                  <Check size={17} />
+                </div>
+                <span>
+                  Mais inspiração.
+                  <br />
+                  <strong>Mais peças feitas por você.</strong>
+                </span>
+              </div>
+              <div className="visual-caption">
+                <Heart size={13} /> Do primeiro ponto à sua próxima paixão.
+              </div>
             </div>
           </div>
-          <div className="sales-price">
-            R$ 29,90 <span>/mês</span>
+        </section>
+        <div className="trust-strip">
+          <div className="container">
+            <span>
+              <Download /> Baixe e imprima em casa
+            </span>
+            <span>
+              <Scissors /> Moldes em tamanho real
+            </span>
+            <span>
+              <Heart /> Sem fidelidade, de verdade
+            </span>
+            <span>
+              <ShieldCheck /> 7 dias para experimentar
+            </span>
           </div>
-          <ul>
-            {benefits.map((benefit) => (
-              <li key={benefit}>
-                <Check size={17} /> {benefit}
-              </li>
-            ))}
-          </ul>
-          <a
-            href={CHECKOUT_URL}
-            className="sales-primary-button sales-checkout-button"
-          >
-            Quero fazer parte do Clube <ArrowRight size={18} />
+        </div>
+        <section id="como-funciona" className="section benefits">
+          <div className="container">
+            <div className="section-heading">
+              <span className="eyebrow">SIMPLES, DO SEU JEITO</span>
+              <h2>Como funciona a sua assinatura?</h2>
+              <p>Você cuida dos pontos. A gente cuida da inspiração.</p>
+            </div>
+            <div className="benefit-grid">
+              {benefits.map((benefit) => (
+                <article className="benefit-card" key={benefit.title}>
+                  <span className="icon-tile">
+                    <benefit.icon size={23} strokeWidth={1.5} />
+                  </span>
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="moldes" className="section showcase">
+          <div className="container">
+            <div className="showcase-heading">
+              <div>
+                <span className="eyebrow">DA IDEIA À PRIMEIRA COSTURA</span>
+                <h2>Seu próximo projeto está aqui.</h2>
+                <p>Um gostinho dos moldes que você encontra no Clube.</p>
+              </div>
+              <span className="catalog-label">
+                <span className="pill-dot" /> O que já está liberado hoje
+              </span>
+            </div>
+            <div className="pattern-grid">
+              {patterns.map((pattern, index) => (
+                <article className="pattern-card" key={pattern.name}>
+                  <div className="pattern-image">
+                    <img
+                      src={pattern.image}
+                      alt={`Imagem ilustrativa: ${pattern.name}`}
+                      loading="lazy"
+                    />
+                    {index === 0 && (
+                      <span className="image-badge">
+                        <Sparkles size={11} /> PARA SE INSPIRAR
+                      </span>
+                    )}
+                    <span className="pdf-badge">
+                      <FileDown size={11} /> PDF
+                    </span>
+                  </div>
+                  <div className="pattern-info">
+                    <div>
+                      <p>{pattern.category}</p>
+                      <h3>{pattern.name}</h3>
+                    </div>
+                    <span>
+                      <ArrowRight size={17} />
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="showcase-foot">
+              <p>
+                Esses são só o começo. Todo mês, novas possibilidades para suas
+                mãos.
+              </p>
+              <Subscribe>Quero acesso aos moldes</Subscribe>
+              <small>
+                Imagens ilustrativas das peças. Os arquivos são disponibilizados
+                na plataforma.
+              </small>
+            </div>
+          </div>
+        </section>
+        <section className="section inside">
+          <div className="container inside-grid">
+            <div className="inside-visual">
+              <PlatformMockup large />
+              <span className="inside-note">
+                <Monitor size={16} /> No celular ou no computador. Sempre com
+                você.
+              </span>
+            </div>
+            <div>
+              <span className="eyebrow">UM ESPAÇO PARA CHAMAR DE SEU</span>
+              <h2>
+                Muito mais que moldes.
+                <br />
+                <em>Um clube para criar juntas.</em>
+              </h2>
+              <p className="inside-intro">
+                Tudo organizado em um só lugar, para você passar menos tempo
+                procurando e mais tempo costurando.
+              </p>
+              <div className="area-list">
+                {[
+                  {
+                    icon: LayoutGrid,
+                    name: "Moldes",
+                    text: "Encontre os moldes do mês e explore por categoria.",
+                  },
+                  {
+                    icon: BookOpen,
+                    name: "Cursos",
+                    text: "Novos aprendizados para ir além.",
+                    soon: true,
+                  },
+                  {
+                    icon: UsersRound,
+                    name: "Comunidade",
+                    text: "Mostre suas peças e inspire-se em outras costureiras.",
+                  },
+                  {
+                    icon: MessageCircle,
+                    name: "Portal de Dúvidas",
+                    text: "Um espaço para perguntar e seguir criando com confiança.",
+                  },
+                ].map((area) => (
+                  <div key={area.name}>
+                    <span className="area-icon">
+                      <area.icon size={19} />
+                    </span>
+                    <div>
+                      <h3>
+                        {area.name} {area.soon && <small>EM BREVE</small>}
+                      </h3>
+                      <p>{area.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="oferta" className="section offer-section">
+          <div className="container">
+            <div className="section-heading">
+              <span className="eyebrow">INVISTA NA SUA CRIATIVIDADE</span>
+              <h2>
+                Um pequeno valor.
+                <br />
+                Muitas novas possibilidades.
+              </h2>
+              <p>Seu momento de criar merece um lugar especial.</p>
+            </div>
+            <div className="offer-card">
+              <span className="plan-label">
+                <Sparkles size={13} /> PLANO MENSAL
+              </span>
+              <div className="offer-top">
+                <Scissors size={29} strokeWidth={1.4} />
+                <h3>Clube de Moldes</h3>
+                <p>Assinatura mensal</p>
+                <div className="price">
+                  <span>R$</span> 19,90 <small>/mês</small>
+                </div>
+                <div className="cancel-note">
+                  Sem fidelidade <span>·</span> Cancele quando quiser
+                </div>
+              </div>
+              <div className="offer-bottom">
+                <ul>
+                  {[
+                    "Acesso imediato a todo o catálogo de moldes",
+                    "Novos moldes e coleções todos os meses",
+                    "Comunidade exclusiva para trocar e inspirar",
+                    "Portal de Dúvidas e suporte",
+                    "Download em PDF no celular e no computador",
+                  ].map((text) => (
+                    <li key={text}>
+                      <Check size={17} />
+                      {text}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  className="cta checkout"
+                  href={siteConfig.checkoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Assinar Agora por R$ 19,90/mês <ArrowRight size={17} />
+                </a>
+                <p className="purchase-safe">
+                  <LockKeyhole size={12} /> Compra segura via HeroSpark
+                </p>
+                <p className="email-note">
+                  Liberação imediata por e-mail após pagamento aprovado
+                </p>
+              </div>
+            </div>
+            <div className="offer-under">
+              <Heart size={14} /> Você fica pelo carinho. Nunca por obrigação.
+            </div>
+          </div>
+        </section>
+        <section className="section faq-section" id="duvidas">
+          <div className="container faq-grid">
+            <div>
+              <span className="eyebrow">PODE CHEGAR SEM RECEIO</span>
+              <h2>
+                Sua tranquilidade
+                <br />
+                também faz parte.
+              </h2>
+              <div className="guarantee">
+                <span>
+                  <ShieldCheck size={34} strokeWidth={1.4} />
+                </span>
+                <div>
+                  <h3>
+                    7 dias de garantia
+                    <br />
+                    incondicional
+                  </h3>
+                  <p>
+                    Entre, conheça e experimente. Se não for para você, solicite
+                    seu reembolso em até 7 dias. Simples assim.
+                  </p>
+                </div>
+              </div>
+              <a
+                href={siteConfig.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="faq-contact"
+              >
+                Ainda tem alguma dúvida? Fale com a gente <ChevronRight size={15} />
+              </a>
+            </div>
+            <div className="faq-panel">
+              <h3>Para você não ficar com nenhuma dúvida</h3>
+              <Accordion type="single" collapsible>
+                {faqs.map((faq, index) => (
+                  <AccordionItem value={`faq-${index}`} key={faq.question}>
+                    <AccordionTrigger>{faq.question}</AccordionTrigger>
+                    <AccordionContent>{faq.answer}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          </div>
+        </section>
+        <section className="closing">
+          <div className="container">
+            <Flower2 size={32} strokeWidth={1.2} />
+            <h2>
+              Vamos transformar inspiração
+              <br />
+              em peças feitas com carinho?
+            </h2>
+            <Subscribe>Quero fazer parte do Clube</Subscribe>
+            <p>Seu próximo projeto começa com um sim.</p>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div className="container footer-top">
+          <a href="#inicio" aria-label="Voltar ao início">
+            <Brand />
           </a>
-          <p className="sales-offer-note">
-            Acesso imediato após a confirmação · Cancele quando quiser
+          <p>
+            Inspiração que chega.
+            <br />
+            Criatividade que fica.
           </p>
+          <a
+            href={siteConfig.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageCircle size={16} /> Suporte no WhatsApp <ArrowRight size={14} />
+          </a>
         </div>
-      </section>
-
-      <section className="sales-faq" aria-labelledby="faq-title">
-        <div className="sales-section-heading">
-          <span className="sales-eyebrow">TUDO QUE VOCÊ PRECISA SABER</span>
-          <h2 id="faq-title">Perguntas Frequentes</h2>
+        <div className="container footer-bottom">
+          <span>
+            © {new Date().getFullYear()} Clube de Moldes. Todos os direitos
+            reservados.
+          </span>
+          <span>
+            Feito com carinho, ponto a ponto. <Heart size={11} />
+          </span>
         </div>
-        <Accordion type="single" collapsible className="sales-accordion">
-          {faqs.map((faq) => (
-            <AccordionItem value={faq.question} key={faq.question}>
-              <AccordionTrigger>{faq.question}</AccordionTrigger>
-              <AccordionContent>{faq.answer}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </section>
-
-      <footer className="sales-footer">
-        <span>Clube de Moldes © 2026</span>
-        <Link to="/login">Área de Alunas</Link>
       </footer>
-    </main>
+    </>
   );
 }
