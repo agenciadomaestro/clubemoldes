@@ -85,3 +85,14 @@
 @media(max-width:900px){.sales-hero{grid-template-columns:1fr;gap:35px;padding-top:35px}.sales-hero-copy{text-align:center}.sales-hero-copy>p{margin:0 auto}.sales-reassurance{justify-content:center}.sales-hero-visual{max-width:620px;margin:auto;width:100%}.sales-benefit-grid{grid-template-columns:repeat(2,1fr)}.sales-preview-grid{grid-template-columns:repeat(2,1fr)}.sales-preview-card>div{height:310px}}
 @media(max-width:600px){.sales-header{padding:18px}.sales-brand{font-size:15px}.sales-brand-mark{width:36px;height:36px}.sales-login{padding:9px 12px;font-size:11px}.sales-hero{padding:30px 18px 65px}.sales-hero h1{font-size:40px;letter-spacing:-1.4px}.sales-hero-copy>p{font-size:14px}.sales-hero-visual{padding:8px}.sales-hero-visual>img{height:370px;border-radius:95px 18px 18px}.sales-visual-card{padding:10px 12px}.sales-visual-card-top{right:-5px;top:40px}.sales-visual-card-bottom{left:-5px;bottom:35px}.sales-benefits,.sales-preview,.sales-faq{padding:65px 18px}.sales-section-heading h2,.sales-offer h2{font-size:30px}.sales-benefit-grid,.sales-preview-grid{grid-template-columns:1fr}.sales-benefit-card{padding:23px}.sales-section-heading-row{display:block}.sales-section-heading-row>p{margin-top:18px}.sales-preview-card>div{height:280px}.sales-offer{padding:65px 18px}.sales-offer-card{padding:25px 20px;border-radius:18px}.sales-offer-heading h3{font-size:18px}.sales-price{font-size:34px}.sales-footer{padding:25px 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+.topbar{justify-content:flex-end}
+.topbar-right{gap:0}
+.pattern-filters{display:flex;align-items:center;gap:10px}
+.month-select{min-height:34px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--foreground);padding:0 11px;font-size:10px}
+.pattern-grid .pattern-info{display:flex;flex-direction:column;align-items:stretch}
+.pattern-grid .pattern-category{align-self:flex-start;line-height:1.4}
+.pattern-grid .pattern-info h3{line-height:1.4;overflow-wrap:anywhere}
+.pattern-grid .pattern-meta{flex-wrap:wrap}
+.pattern-grid .download-button{flex-shrink:0}
+@media(max-width:767px){.pattern-filters{width:100%;flex-wrap:wrap}.month-select{flex:1;min-width:120px}.topbar{height:60px}}

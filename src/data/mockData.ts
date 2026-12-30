@@ -5,14 +5,14 @@ import coelho from '@/assets/coelho.asset.json';
 import natal from '@/assets/natal.asset.json';
 import pascoa from '@/assets/pascoa.asset.json';
 import decoracao from '@/assets/decoracao.asset.json';
-export const brand = { name: 'Clube de Moldes', member: 'Mariana', hero: atelie.url };
+export const brand = { name: 'Clube de Moldes', hero: atelie.url };
 export const categories = [
  { id:'natal', name:'Natal', image:natal.url, count:12 },
  { id:'pascoa', name:'Páscoa', image:pascoa.url, count:8 },
  { id:'infantil', name:'Infantil', image:coelho.url, count:16 },
- { id:'mesa', name:'Mesa Posta', image:mesa.url, count:10 },
- { id:'bolsas', name:'Bolsas & Necessaires', image:necessaire.url, count:14 },
- { id:'decoracao', name:'Decoração', image:decoracao.url, count:11 },
+ { id:'mesa', name:'Festa Junina', image:mesa.url, count:10 },
+ { id:'bolsas', name:'Safari', image:necessaire.url, count:14 },
+ { id:'decoracao', name:'Comemoração', image:decoracao.url, count:11 },
 ];
 export interface Pattern { id: number; title: string; category: string; image: string; month: string; isUnlocked: boolean; level: string }
 export const patterns: Pattern[] = [
